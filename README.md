@@ -14,15 +14,15 @@ Rounded **gross** gaps (KES / 90 KG):
 - Kisumu maize **−284** (164 months; median −302; Nairobi higher **12%**; min −1236, max +1343)
 - Kisumu beans **−776** (164 months; median −800; Nairobi higher **9%**; min −3700, max +992)
 
-**Call:** Eldoret maize is the only route with a positive typical gross gap, so it is the only one worth testing against costs. +300 per bag is about 3.3 KES/kg and Nairobi was *not* higher in 44% of months — so this is a marginal route, not a bid instruction.
+**Call:** Eldoret maize is the only route with a positive typical gross gap, so it is the only one worth testing against costs. +300 per bag is about 3.3 KES/kg, and Nairobi was *not* higher in 44% of months; so this is a marginal route, not a bid instruction.
 
 **Trigger (next, not yet measured):** bid only when the Nairobi–Eldoret gap exceeds break-even cost per bag. Break-even is not quantified here.
 
 ### Assumptions
-Haulage, loading, levies, shrinkage, and 48-hour farmer pay are **not yet quantified**. Twiga’s 48-hour payment promise is a separate claim (e.g. IFC write-up), not part of this WFP file.
+Haulage, loading, levies, shrinkage, and 48-hour farmer pay are **not yet quantified**. Twiga’s 48-hour payment promise is a separate claim (e.g., IFC write-up), not part of this WFP file.
 
 ### Limits
-WFP figures are monthly market prices, not actual trades, not farm-gate, and not the cost of paying early. A 2006–2020 average also mixes different price levels; year splits are still to do. Beans min/max are extreme — those months need a one-line check (slip vs real) before trusting the bean means.
+WFP figures are monthly market prices, not actual trades, not farm-gate, and not the cost of paying early. The 2006–2020 average also mixes different price levels; year splits are still needed. Beans min/max are extreme; those months need a one-line check (slip vs real) before trusting the bean means.
 
 ## Data
 WFP food prices for Kenya (wfp_food_prices_ken.csv): date, market, commodity, unit, wholesale/retail, KES, and USD.
