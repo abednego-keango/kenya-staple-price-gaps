@@ -1,17 +1,22 @@
-import pandas as pd
 from pathlib import Path
+import pandas as pd
 
-raw = Path("data/raw/wfp_food_prices_ken.csv")
-out = Path("data/clean/staples_maize_beans.csv")
+root = Path(__file__).resolve().parents[1]
+raw = root / "data" / "raw" / "wfp_food_prices_ken.csv"
+out = root / "data" / "clean" / "staples_like_for_like.csv"
 
-df = pd.read_csv(raw)
-keep_names = ["Maize (white)", "Beans (dry)"]
-sub = df[df["commodity"].isin(keep_names)].copy()
-sub = sub[sub["priceflag"].str.lower() == "actual"]
+df = pd.read_csv(raw, skiprows=[1])
 
-print("kept rows:", len(sub))
-print(sub.groupby(["commodity", "unit", "pricetype"]).size())
+keep_markets = ["Nairobi", "Eldoret town (Uasin Gishu)", "Kisumu"]
+keep = df[
+    df["commodity"].isin(["Maize (white)", "Beans (dry)"])
+    & (df["unit"] == "90 KG")
+    & (df["pricetype"] == "Wholesale")
+    & df["market"].isin(keep_markets)
+].copy()
 
 out.parent.mkdir(parents=True, exist_ok=True)
-sub.to_csv(out, index=False)
-print("saved:", out)
+keep.to_csv(out, index=False)
+print(keep.shape)
+print(keep["commodity"].value_counts())
+print(keep["market"].value_counts())
