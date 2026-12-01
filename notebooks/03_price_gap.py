@@ -1,31 +1,20 @@
-import pandas as pd
 from pathlib import Path
+import pandas as pd
 
-df = pd.read_csv("data/clean/staples_maize_beans.csv")
+root = Path(__file__).resolve().parents[1]
+src = root / "data" / "clean" / "staples_like_for_like.csv"
+out = root / "data" / "clean" / "nairobi_source_gaps.csv"
+
+df = pd.read_csv(src)
 df["date"] = pd.to_datetime(df["date"])
+df["month"] = df["date"].dt.to_period("M")
 
-# Wholesale only, 90 KG bags (most comparable bulk quotes)
-w = df[(df["pricetype"] == "Wholesale") & (df["unit"] == "90 KG")].copy()
+nairobi = df[df["market"] == "Nairobi"][["month", "commodity", "price"]].rename(columns={"price": "nairobi_kes"})
+sources = df[df["market"] != "Nairobi"][["month", "commodity", "market", "price"]].rename(columns={"price": "source_kes", "market": "source_market"})
 
-nairobi = (
-    w[w["market"] == "Nairobi"]
-    .groupby(["date", "commodity", "unit"])["price"]
-    .mean()
-    .rename("nairobi_kes")
-)
+gaps = sources.merge(nairobi, on=["month", "commodity"], how="inner")
+gaps["gap_kes"] = gaps["nairobi_kes"] - gaps["source_kes"]
+gaps.to_csv(out, index=False)
 
-sources = ["Eldoret town (Uasin Gishu)", "Kisumu"]
-src = (
-    w[w["market"].isin(sources)]
-    .groupby(["date", "commodity", "unit", "market"])["price"]
-    .mean()
-    .reset_index()
-    .rename(columns={"price": "source_kes", "market": "source_market"})
-)
-
-gap = src.merge(nairobi, on=["date", "commodity", "unit"])
-gap["gap_kes"] = gap["nairobi_kes"] - gap["source_kes"]
-gap.to_csv("data/clean/nairobi_source_gaps.csv", index=False)
-print(gap.head())
-print("mean gap by source:")
-print(gap.groupby(["commodity", "source_market"])["gap_kes"].mean())
+print(gaps.groupby(["source_market", "commodity"])["gap_kes"].mean())
+print("rows", len(gaps))
